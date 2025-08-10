@@ -1,0 +1,186 @@
+{
+  "extensionName": {
+    "message": "Prompt Engineer Assistant",
+    "description": "Name of the extension"
+  },
+  "extensionDescription": {
+    "message": "AI-powered prompt improvement with live linting and one-click rewrites for better AI interactions",
+    "description": "Description of the extension"
+  },
+  "popupTitle": {
+    "message": "Prompt Assistant",
+    "description": "Title shown in the popup"
+  },
+  "popupStatusEnabled": {
+    "message": "Active on this site",
+    "description": "Status message when extension is enabled"
+  },
+  "popupStatusDisabled": {
+    "message": "Disabled on this site", 
+    "description": "Status message when extension is disabled"
+  },
+  "popupEnableButton": {
+    "message": "Enable for this site",
+    "description": "Button text to enable extension"
+  },
+  "popupDisableButton": {
+    "message": "Disable for this site",
+    "description": "Button text to disable extension"
+  },
+  "popupSettingsButton": {
+    "message": "Open Settings",
+    "description": "Button text to open settings"
+  },
+  "popupStatsTitle": {
+    "message": "Today's Activity",
+    "description": "Title for stats section"
+  },
+  "popupPromptsImproved": {
+    "message": "Prompts Improved:",
+    "description": "Label for prompts improved stat"
+  },
+  "popupFixesApplied": {
+    "message": "Fixes Applied:",
+    "description": "Label for fixes applied stat"
+  },
+  "popupAvgQuality": {
+    "message": "Avg Quality Score:",
+    "description": "Label for average quality score"
+  },
+  "suggestionPopoverTitle": {
+    "message": "Prompt Improvements",
+    "description": "Title of the suggestion popover"
+  },
+  "suggestionPopoverRewriteButton": {
+    "message": "AI Rewrite",
+    "description": "Button text for AI rewrite"
+  },
+  "suggestionPopoverCloseButton": {
+    "message": "Close",
+    "description": "Button text to close popover"
+  },
+  "qualityScoreLabel": {
+    "message": "Quality Score",
+    "description": "Label for quality score indicator"
+  },
+  "rewriteSuccessMessage": {
+    "message": "Prompt improved successfully!",
+    "description": "Success message after rewrite"
+  },
+  "rewriteErrorMessage": {
+    "message": "Rewrite failed. Please try again.",
+    "description": "Error message when rewrite fails"
+  },
+  "rateLimitMessage": {
+    "message": "Too many requests. Please wait before trying again.",
+    "description": "Message when rate limited"
+  },
+  "apiKeyRequiredMessage": {
+    "message": "API key required for AI rewrites. Please configure in settings.",
+    "description": "Message when API key is missing"
+  },
+  "ruleFluffWords": {
+    "message": "Remove filler words",
+    "description": "Name of the fluff words rule"
+  },
+  "ruleAmbiguousVerbs": {
+    "message": "Specify action verbs", 
+    "description": "Name of the ambiguous verbs rule"
+  },
+  "ruleMissingRole": {
+    "message": "Add role context",
+    "description": "Name of the missing role rule"
+  },
+  "ruleMissingFormat": {
+    "message": "Specify output format",
+    "description": "Name of the missing format rule"
+  },
+  "ruleConflictingInstructions": {
+    "message": "Resolve conflicts",
+    "description": "Name of the conflicting instructions rule"
+  },
+  "severityInfo": {
+    "message": "Info",
+    "description": "Info severity level"
+  },
+  "severityWarn": {
+    "message": "Warning", 
+    "description": "Warning severity level"
+  },
+  "severityError": {
+    "message": "Error",
+    "description": "Error severity level"
+  },
+  "categoryStructure": {
+    "message": "Structure",
+    "description": "Structure category"
+  },
+  "categoryClarity": {
+    "message": "Clarity",
+    "description": "Clarity category"  
+  },
+  "categorySpecificity": {
+    "message": "Specificity",
+    "description": "Specificity category"
+  },
+  "categoryFormat": {
+    "message": "Format",
+    "description": "Format category"
+  },
+  "keyboardNavigationHelp": {
+    "message": "Use ↑↓ to navigate • Enter to apply • Esc to close",
+    "description": "Help text for keyboard navigation"
+  },
+  "optionsPageTitle": {
+    "message": "Prompt Engineer Assistant - Settings",
+    "description": "Title of the options page"
+  },
+  "optionsApiSection": {
+    "message": "API Configuration",
+    "description": "API configuration section title"
+  },
+  "optionsApiKeyLabel": {
+    "message": "Anthropic API Key",
+    "description": "Label for API key input"
+  },
+  "optionsApiKeyHelp": {
+    "message": "Your API key is stored locally and never shared.",
+    "description": "Help text for API key"
+  },
+  "optionsSitePermissions": {
+    "message": "Site Permissions", 
+    "description": "Site permissions section title"
+  },
+  "optionsEnableAllSites": {
+    "message": "Enable on all websites",
+    "description": "Checkbox label for enable all sites"
+  },
+  "optionsBehaviorSettings": {
+    "message": "Behavior Settings",
+    "description": "Behavior settings section title"
+  },
+  "optionsAutoLint": {
+    "message": "Enable automatic linting",
+    "description": "Checkbox label for auto lint"
+  },
+  "optionsShowQualityScore": {
+    "message": "Show quality score",
+    "description": "Checkbox label for quality score"
+  },
+  "optionsSaveButton": {
+    "message": "Save Settings",
+    "description": "Save button text"
+  },
+  "optionsResetButton": {
+    "message": "Reset to Defaults",
+    "description": "Reset button text"
+  },
+  "optionsSavedMessage": {
+    "message": "Settings saved successfully!",
+    "description": "Success message when settings saved"
+  },
+  "helpLinkText": {
+    "message": "Help & Documentation",
+    "description": "Help link text"
+  }
+}

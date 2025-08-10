@@ -1,0 +1,42 @@
+{
+  "../../../../../../@crx/manifest": {
+    "file": "assets/crx-manifest.js--0TfK3oO.js",
+    "name": "crx-manifest.js",
+    "src": "../../../../../../@crx/manifest",
+    "isEntry": true
+  },
+  "_modulepreload-polyfill-DaKOjhqt.js": {
+    "file": "assets/modulepreload-polyfill-DaKOjhqt.js",
+    "name": "modulepreload-polyfill"
+  },
+  "src/background/index.ts": {
+    "file": "assets/index.ts-L7mE29Ds.js",
+    "name": "index.ts",
+    "src": "src/background/index.ts",
+    "isEntry": true
+  },
+  "src/content/inject.ts": {
+    "file": "assets/inject.ts-Q8icl0Pm.js",
+    "name": "inject.ts",
+    "src": "src/content/inject.ts",
+    "isEntry": true
+  },
+  "src/options/index.html": {
+    "file": "assets/index.html-BOrc6ION.js",
+    "name": "index.html",
+    "src": "src/options/index.html",
+    "isEntry": true,
+    "imports": [
+      "_modulepreload-polyfill-DaKOjhqt.js"
+    ]
+  },
+  "src/popup/index.html": {
+    "file": "assets/index.html-BvzeWsmN.js",
+    "name": "index.html",
+    "src": "src/popup/index.html",
+    "isEntry": true,
+    "imports": [
+      "_modulepreload-polyfill-DaKOjhqt.js"
+    ]
+  }
+}

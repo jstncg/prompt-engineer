@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Textarea Test - Prompt Engineer Assistant</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+    
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      margin-bottom: 24px;
+    }
+    
+    h1 {
+      color: #1f2937;
+      margin-bottom: 8px;
+    }
+    
+    .subtitle {
+      color: #6b7280;
+      margin-bottom: 24px;
+    }
+    
+    label {
+      display: block;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+    
+    textarea, input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      resize: vertical;
+      transition: border-color 0.2s;
+    }
+    
+    textarea:focus, input:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+    
+    .form-group {
+      margin-bottom: 24px;
+    }
+    
+    .example-prompts {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    
+    .example-prompts h3 {
+      margin-top: 0;
+      color: #374151;
+      font-size: 14px;
+    }
+    
+    .example-prompt {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .example-prompt:hover {
+      border-color: #3b82f6;
+      background: #f0f9ff;
+    }
+    
+    .example-prompt:last-child {
+      margin-bottom: 0;
+    }
+    
+    .quality-indicator {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    
+    .quality-poor { background: #fee2e2; color: #991b1b; }
+    .quality-fair { background: #fef3c7; color: #92400e; }
+    .quality-good { background: #d1fae5; color: #065f46; }
+  </style>
+</head>
+<body>
+  <h1>🧪 Textarea Test Page</h1>
+  <p class="subtitle">Test the Prompt Engineer Assistant with various textarea elements</p>
+
+  <div class="container">
+    <div class="form-group">
+      <label for="chatPrompt">AI Chat Prompt (ChatGPT Style)</label>
+      <textarea 
+        id="chatPrompt" 
+        rows="4" 
+        placeholder="Enter your prompt here to test the assistant..."
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="codePrompt">Code Generation Prompt</label>
+      <textarea 
+        id="codePrompt" 
+        rows="6" 
+        placeholder="Write a prompt asking for code..."
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="analysisPrompt">Analysis & Research Prompt</label>
+      <textarea 
+        id="analysisPrompt" 
+        rows="5" 
+        placeholder="Ask for analysis or research..."
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="singleLineInput">Single Line Input</label>
+      <input 
+        type="text" 
+        id="singleLineInput" 
+        placeholder="Short prompt input..."
+      >
+    </div>
+  </div>
+
+  <div class="example-prompts">
+    <h3>📝 Example Prompts (Click to Test)</h3>
+    
+    <div class="example-prompt" data-quality="poor">
+      <span class="quality-indicator quality-poor">Poor Quality</span>
+      <p>write me something good</p>
+    </div>
+    
+    <div class="example-prompt" data-quality="fair">
+      <span class="quality-indicator quality-fair">Fair Quality</span>
+      <p>Can you help me write a blog post about technology trends? Make it interesting and maybe add some examples if you can.</p>
+    </div>
+    
+    <div class="example-prompt" data-quality="good">
+      <span class="quality-indicator quality-good">Good Quality</span>
+      <p>You are a senior technology analyst. Write a 500-word blog post analyzing the top 3 emerging AI trends in 2024. Include specific examples, market data, and potential implications for businesses. Format the response with clear headings and bullet points for key insights.</p>
+    </div>
+
+    <div class="example-prompt" data-quality="poor">
+      <span class="quality-indicator quality-poor">Poor Quality</span>
+      <p>optimize this code</p>
+    </div>
+
+    <div class="example-prompt" data-quality="fair">
+      <span class="quality-indicator quality-fair">Fair Quality</span>
+      <p>I have some Python code that's running slowly. Can you help me make it faster? It processes a list of numbers.</p>
+    </div>
+
+    <div class="example-prompt" data-quality="good">
+      <span class="quality-indicator quality-good">Good Quality</span>
+      <p>You are a Python performance expert. Review the following code and optimize it for speed. Focus on algorithmic improvements and built-in function usage. Explain each optimization with before/after performance estimates. Return the optimized code with detailed comments.</p>
+    </div>
+
+    <div class="example-prompt" data-quality="poor">
+      <span class="quality-indicator quality-poor">Poor Quality</span>
+      <p>tell me about marketing</p>
+    </div>
+
+    <div class="example-prompt" data-quality="fair">
+      <span class="quality-indicator quality-fair">Fair Quality</span>
+      <p>I'm starting a new business and need help with marketing strategies. What should I know about digital marketing for small businesses?</p>
+    </div>
+
+    <div class="example-prompt" data-quality="good">
+      <span class="quality-indicator quality-good">Good Quality</span>
+      <p>You are a digital marketing consultant. Create a comprehensive marketing strategy for a new SaaS startup with a $10k monthly budget. Include 5 specific tactics with expected ROI, timeline, and success metrics. Format as a structured plan with priorities ranked 1-5.</p>
+    </div>
+  </div>
+
+  <script>
+    // Add click handlers for example prompts
+    document.querySelectorAll('.example-prompt').forEach(prompt => {
+      prompt.addEventListener('click', () => {
+        const text = prompt.querySelector('p').textContent;
+        const textarea = document.getElementById('chatPrompt');
+        textarea.value = text;
+        textarea.focus();
+        
+        // Trigger input event to activate the extension
+        textarea.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+
+    // Add some keyboard shortcuts for testing
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey) {
+        switch (e.key) {
+          case '1':
+            e.preventDefault();
+            document.getElementById('chatPrompt').focus();
+            break;
+          case '2':
+            e.preventDefault();
+            document.getElementById('codePrompt').focus();
+            break;
+          case '3':
+            e.preventDefault();
+            document.getElementById('analysisPrompt').focus();
+            break;
+        }
+      }
+    });
+
+    console.log('🧪 Textarea test page loaded');
+    console.log('⌨️ Keyboard shortcuts: Cmd/Ctrl + 1/2/3 to focus different textareas');
+  </script>
+</body>
+</html>

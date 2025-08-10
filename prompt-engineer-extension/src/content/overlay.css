@@ -1,0 +1,189 @@
+/* Overlay styles for the Prompt Engineer Assistant */
+
+/* Reset and base styles for overlay components */
+.prompt-engineer-overlay *,
+.prompt-engineer-overlay *::before,
+.prompt-engineer-overlay *::after {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Container for all overlay elements */
+.prompt-engineer-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none !important;
+  z-index: 2147483647 !important;
+  overflow: hidden !important;
+}
+
+/* Underline SVG container */
+.prompt-underlines-container {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+}
+
+/* Interactive areas (clickable underlines) */
+.prompt-underline-interactive {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* Popover container */
+.prompt-popover-container {
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
+}
+
+/* Popover component */
+.prompt-popover {
+  pointer-events: auto !important;
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  min-width: 280px !important;
+  max-width: 400px !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+}
+
+/* Quality score indicator */
+.prompt-quality-score {
+  position: absolute !important;
+  top: -8px !important;
+  right: 8px !important;
+  background: #ffffff !important;
+  border: 2px solid #e5e7eb !important;
+  border-radius: 16px !important;
+  padding: 4px 8px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+  pointer-events: auto !important;
+  z-index: 2147483648 !important;
+}
+
+.prompt-quality-score.score-high {
+  color: #065f46 !important;
+  border-color: #10b981 !important;
+  background: #ecfdf5 !important;
+}
+
+.prompt-quality-score.score-medium {
+  color: #92400e !important;
+  border-color: #f59e0b !important;
+  background: #fffbeb !important;
+}
+
+.prompt-quality-score.score-low {
+  color: #991b1b !important;
+  border-color: #ef4444 !important;
+  background: #fef2f2 !important;
+}
+
+/* Success toast */
+.prompt-success-toast {
+  position: fixed !important;
+  top: 20px !important;
+  right: 20px !important;
+  background: #10b981 !important;
+  color: white !important;
+  padding: 12px 16px !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  z-index: 2147483647 !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+  pointer-events: auto !important;
+  animation: slideInFromRight 0.3s ease-out !important;
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%) !important;
+    opacity: 0 !important;
+  }
+  to {
+    transform: translateX(0) !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Error toast */
+.prompt-error-toast {
+  position: fixed !important;
+  top: 20px !important;
+  right: 20px !important;
+  background: #ef4444 !important;
+  color: white !important;
+  padding: 12px 16px !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  z-index: 2147483647 !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+  pointer-events: auto !important;
+  animation: slideInFromRight 0.3s ease-out !important;
+}
+
+/* Ensure overlay works on sites with their own high z-index */
+body.prompt-engineer-high-zindex .prompt-engineer-overlay,
+body.prompt-engineer-high-zindex .prompt-popover-container,
+body.prompt-engineer-high-zindex .prompt-quality-score,
+body.prompt-engineer-high-zindex .prompt-success-toast,
+body.prompt-engineer-high-zindex .prompt-error-toast {
+  z-index: 999999999 !important;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .prompt-popover {
+    background: #1f2937 !important;
+    border-color: #374151 !important;
+    color: #f9fafb !important;
+  }
+  
+  .prompt-quality-score {
+    background: #1f2937 !important;
+    color: #f9fafb !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .prompt-popover {
+    border-width: 2px !important;
+  }
+  
+  .prompt-quality-score {
+    border-width: 3px !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .prompt-success-toast,
+  .prompt-error-toast {
+    animation: none !important;
+  }
+}
+
+/* Print styles - hide all overlays */
+@media print {
+  .prompt-engineer-overlay,
+  .prompt-popover-container,
+  .prompt-quality-score,
+  .prompt-success-toast,
+  .prompt-error-toast {
+    display: none !important;
+  }
+}

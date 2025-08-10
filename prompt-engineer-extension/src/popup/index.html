@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Engineer Assistant</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 320px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      background: #f9fafb;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    
+    .logo {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+    
+    .title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+    
+    .status {
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    
+    .status.enabled {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    
+    .status.disabled {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    
+    .quick-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    
+    .action-btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    
+    .action-btn.primary {
+      background: #3b82f6;
+      color: white;
+    }
+    
+    .action-btn.primary:hover {
+      background: #2563eb;
+    }
+    
+    .action-btn.secondary {
+      background: white;
+      color: #374151;
+      border: 1px solid #d1d5db;
+    }
+    
+    .action-btn.secondary:hover {
+      background: #f9fafb;
+    }
+    
+    .stats {
+      background: white;
+      border-radius: 8px;
+      padding: 12px;
+      border: 1px solid #e5e7eb;
+    }
+    
+    .stats h3 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 8px;
+    }
+    
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+    
+    .stat-label {
+      color: #6b7280;
+    }
+    
+    .stat-value {
+      color: #1f2937;
+      font-weight: 500;
+    }
+    
+    .footer {
+      margin-top: 16px;
+      text-align: center;
+    }
+    
+    .footer a {
+      color: #6b7280;
+      text-decoration: none;
+      font-size: 12px;
+    }
+    
+    .footer a:hover {
+      color: #374151;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">✨</div>
+    <div class="title">Prompt Assistant</div>
+  </div>
+
+  <div id="status" class="status">
+    <div id="statusText">Loading...</div>
+  </div>
+
+  <div class="quick-actions">
+    <button id="toggleBtn" class="action-btn primary">
+      Enable/Disable
+    </button>
+    <button id="settingsBtn" class="action-btn secondary">
+      Open Settings
+    </button>
+  </div>
+
+  <div class="stats">
+    <h3>Today's Activity</h3>
+    <div class="stat-item">
+      <span class="stat-label">Prompts Improved:</span>
+      <span class="stat-value" id="promptsImproved">0</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Fixes Applied:</span>
+      <span class="stat-value" id="fixesApplied">0</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Avg Quality Score:</span>
+      <span class="stat-value" id="avgQuality">--</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <a href="#" id="helpLink">Help & Documentation</a>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

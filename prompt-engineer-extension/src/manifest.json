@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Prompt Engineer Assistant",
+  "version": "1.0.0",
+  "description": "AI-powered prompt improvement with live linting and one-click rewrites for better AI interactions",
+  
+  "permissions": [
+    "activeTab",
+    "scripting", 
+    "storage"
+  ],
+  
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  
+  "background": {
+    "service_worker": "src/background/index.ts",
+    "type": "module"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["src/content/inject.ts"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "Prompt Engineer Assistant",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",  
+      "128": "icons/icon128.png"
+    }
+  },
+  
+  "options_page": "src/options/index.html",
+  
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["src/content/overlay.css", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  },
+  
+  "default_locale": "en"
+}

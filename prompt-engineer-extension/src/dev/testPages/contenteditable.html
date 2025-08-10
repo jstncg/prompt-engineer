@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ContentEditable Test - Prompt Engineer Assistant</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      line-height: 1.6;
+      background: #f9fafb;
+    }
+    
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      margin-bottom: 24px;
+    }
+    
+    h1 {
+      color: #1f2937;
+      margin-bottom: 8px;
+    }
+    
+    .subtitle {
+      color: #6b7280;
+      margin-bottom: 24px;
+    }
+    
+    [contenteditable] {
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px;
+      min-height: 80px;
+      transition: border-color 0.2s;
+      background: white;
+    }
+    
+    [contenteditable]:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    
+    [contenteditable]:empty:before {
+      content: attr(data-placeholder);
+      color: #9ca3af;
+      pointer-events: none;
+    }
+    
+    .editor-label {
+      display: block;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 8px;
+      margin-top: 20px;
+    }
+    
+    .editor-label:first-of-type {
+      margin-top: 0;
+    }
+    
+    .notion-style {
+      border: none;
+      padding: 20px;
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 120px;
+      border-radius: 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    
+    .google-docs-style {
+      font-family: 'Times New Roman', serif;
+      font-size: 12pt;
+      line-height: 1.15;
+      padding: 20px;
+      min-height: 150px;
+      background: #fefefe;
+    }
+    
+    .medium-style {
+      border: none;
+      font-size: 18px;
+      line-height: 1.58;
+      padding: 16px 0;
+      min-height: 100px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    
+    .discord-style {
+      background: #40444b;
+      color: #dcddde;
+      border: 1px solid #32353b;
+      border-radius: 8px;
+      padding: 11px;
+      min-height: 44px;
+      font-size: 14px;
+    }
+    
+    .discord-style:focus {
+      border-color: #5865f2;
+    }
+    
+    .slack-style {
+      border: 2px solid #e01e5a;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 14px;
+      min-height: 60px;
+    }
+    
+    .rich-editor {
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .editor-toolbar {
+      background: #f9fafb;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px 12px;
+      display: flex;
+      gap: 8px;
+    }
+    
+    .toolbar-btn {
+      padding: 4px 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      background: white;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    
+    .toolbar-btn:hover {
+      background: #f3f4f6;
+    }
+    
+    .rich-editor [contenteditable] {
+      border: none;
+      border-radius: 0;
+      margin: 0;
+    }
+    
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+    
+    .test-controls {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 24px;
+    }
+    
+    .test-controls h3 {
+      margin-top: 0;
+      color: #0c4a6e;
+      font-size: 14px;
+    }
+    
+    .control-btn {
+      padding: 8px 16px;
+      margin: 4px 8px 4px 0;
+      border: 1px solid #3b82f6;
+      border-radius: 6px;
+      background: white;
+      color: #3b82f6;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all 0.2s;
+    }
+    
+    .control-btn:hover {
+      background: #3b82f6;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎨 ContentEditable Test Page</h1>
+  <p class="subtitle">Test various contenteditable implementations</p>
+
+  <div class="container">
+    <label class="editor-label">Basic ContentEditable</label>
+    <div 
+      contenteditable="true" 
+      data-placeholder="Start typing your prompt here..."
+      id="basicEditor"
+    ></div>
+
+    <label class="editor-label">Notion-Style Editor</label>
+    <div 
+      contenteditable="true" 
+      class="notion-style"
+      data-placeholder="Type '/' for commands..."
+      id="notionEditor"
+    ></div>
+
+    <label class="editor-label">Google Docs Style</label>
+    <div 
+      contenteditable="true" 
+      class="google-docs-style"
+      data-placeholder="Start writing your document..."
+      id="googleDocsEditor"
+    ></div>
+
+    <label class="editor-label">Medium-Style Editor</label>
+    <div 
+      contenteditable="true" 
+      class="medium-style"
+      data-placeholder="Tell your story..."
+      id="mediumEditor"
+    ></div>
+
+    <label class="editor-label">Discord Message Input</label>
+    <div 
+      contenteditable="true" 
+      class="discord-style"
+      data-placeholder="Message #general"
+      id="discordEditor"
+    ></div>
+
+    <label class="editor-label">Slack Message</label>
+    <div 
+      contenteditable="true" 
+      class="slack-style"
+      data-placeholder="Message #random"
+      id="slackEditor"
+    ></div>
+
+    <label class="editor-label">Rich Text Editor</label>
+    <div class="rich-editor">
+      <div class="editor-toolbar">
+        <button class="toolbar-btn" onclick="formatText('bold')"><b>B</b></button>
+        <button class="toolbar-btn" onclick="formatText('italic')"><i>I</i></button>
+        <button class="toolbar-btn" onclick="formatText('underline')"><u>U</u></button>
+        <button class="toolbar-btn" onclick="formatText('strikeThrough')"><s>S</s></button>
+      </div>
+      <div 
+        contenteditable="true" 
+        data-placeholder="Rich text editing with formatting..."
+        id="richEditor"
+        style="padding: 16px;"
+      ></div>
+    </div>
+
+    <div class="stats">
+      <span>Character count: <span id="charCount">0</span></span>
+      <span>Word count: <span id="wordCount">0</span></span>
+    </div>
+  </div>
+
+  <div class="test-controls">
+    <h3>🧪 Test Controls</h3>
+    <button class="control-btn" onclick="insertSamplePrompt('poor')">Insert Poor Prompt</button>
+    <button class="control-btn" onclick="insertSamplePrompt('fair')">Insert Fair Prompt</button>
+    <button class="control-btn" onclick="insertSamplePrompt('good')">Insert Good Prompt</button>
+    <button class="control-btn" onclick="clearAllEditors()">Clear All</button>
+    <button class="control-btn" onclick="focusRandomEditor()">Focus Random</button>
+  </div>
+
+  <script>
+    const samplePrompts = {
+      poor: "make this better",
+      fair: "Can you help me improve my writing? I want to make it more engaging for readers.",
+      good: "You are a professional editor. Review my blog post draft and provide specific suggestions to improve clarity, engagement, and SEO. Focus on: 1) Headlines and subheadings 2) Paragraph flow 3) Call-to-action strength. Format your feedback as numbered recommendations with brief explanations."
+    };
+
+    const editors = [
+      'basicEditor', 'notionEditor', 'googleDocsEditor', 
+      'mediumEditor', 'discordEditor', 'slackEditor', 'richEditor'
+    ];
+
+    function formatText(command) {
+      document.execCommand(command, false, null);
+      document.getElementById('richEditor').focus();
+    }
+
+    function insertSamplePrompt(quality) {
+      const activeElement = document.activeElement;
+      const prompt = samplePrompts[quality];
+      
+      if (activeElement && activeElement.contentEditable === 'true') {
+        activeElement.textContent = prompt;
+        triggerInputEvent(activeElement);
+      } else {
+        // Insert into first editor if none is focused
+        const firstEditor = document.getElementById('basicEditor');
+        firstEditor.textContent = prompt;
+        firstEditor.focus();
+        triggerInputEvent(firstEditor);
+      }
+    }
+
+    function clearAllEditors() {
+      editors.forEach(id => {
+        const editor = document.getElementById(id);
+        editor.textContent = '';
+        triggerInputEvent(editor);
+      });
+    }
+
+    function focusRandomEditor() {
+      const randomId = editors[Math.floor(Math.random() * editors.length)];
+      document.getElementById(randomId).focus();
+    }
+
+    function triggerInputEvent(element) {
+      element.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    function updateStats() {
+      const activeElement = document.activeElement;
+      if (activeElement && activeElement.contentEditable === 'true') {
+        const text = activeElement.textContent || '';
+        document.getElementById('charCount').textContent = text.length;
+        document.getElementById('wordCount').textContent = text.trim() ? text.trim().split(/\s+/).length : 0;
+      }
+    }
+
+    // Add event listeners to all editors
+    editors.forEach(id => {
+      const editor = document.getElementById(id);
+      editor.addEventListener('input', updateStats);
+      editor.addEventListener('focus', updateStats);
+      editor.addEventListener('blur', updateStats);
+      
+      // Add paste handling
+      editor.addEventListener('paste', (e) => {
+        setTimeout(() => {
+          triggerInputEvent(editor);
+          updateStats();
+        }, 10);
+      });
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey) {
+        switch (e.key) {
+          case '1':
+            e.preventDefault();
+            document.getElementById('basicEditor').focus();
+            break;
+          case '2':
+            e.preventDefault();
+            document.getElementById('notionEditor').focus();
+            break;
+          case '3':
+            e.preventDefault();
+            document.getElementById('googleDocsEditor').focus();
+            break;
+          case 'k':
+            e.preventDefault();
+            clearAllEditors();
+            break;
+        }
+      }
+    });
+
+    // Simulate some typing for demo purposes
+    function simulateTyping(elementId, text, delay = 50) {
+      const element = document.getElementById(elementId);
+      element.focus();
+      element.textContent = '';
+      
+      let i = 0;
+      const typeChar = () => {
+        if (i < text.length) {
+          element.textContent += text[i];
+          triggerInputEvent(element);
+          i++;
+          setTimeout(typeChar, delay);
+        }
+      };
+      typeChar();
+    }
+
+    console.log('🎨 ContentEditable test page loaded');
+    console.log('⌨️ Keyboard shortcuts:');
+    console.log('  Cmd/Ctrl + 1/2/3: Focus different editors');
+    console.log('  Cmd/Ctrl + K: Clear all editors');
+  </script>
+</body>
+</html>

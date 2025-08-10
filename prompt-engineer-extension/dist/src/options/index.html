@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Engineer Assistant - Settings</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f9fafb;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 32px 16px;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    
+    .logo {
+      font-size: 48px;
+      margin-bottom: 8px;
+    }
+    
+    .title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 4px;
+    }
+    
+    .subtitle {
+      color: #6b7280;
+      font-size: 16px;
+    }
+    
+    .section {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      border: 1px solid #e5e7eb;
+    }
+    
+    .section h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+    
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+    
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    
+    .form-textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+    
+    .form-help {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+    
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    
+    .checkbox {
+      width: 16px;
+      height: 16px;
+    }
+    
+    .checkbox-label {
+      font-size: 14px;
+      color: #374151;
+      cursor: pointer;
+    }
+    
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .btn.primary {
+      background: #3b82f6;
+      color: white;
+    }
+    
+    .btn.primary:hover {
+      background: #2563eb;
+    }
+    
+    .btn.secondary {
+      background: #f3f4f6;
+      color: #374151;
+      border: 1px solid #d1d5db;
+    }
+    
+    .btn.secondary:hover {
+      background: #e5e7eb;
+    }
+    
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 32px;
+    }
+    
+    .success-message {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      display: none;
+    }
+    
+    .error-message {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .site-list {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .site-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px;
+      margin-bottom: 4px;
+      background: white;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    .remove-btn {
+      color: #dc2626;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+  </style>
+  <script type="module" crossorigin src="/assets/index.html-BOrc6ION.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-DaKOjhqt.js">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">✨</div>
+      <h1 class="title">Prompt Engineer Assistant</h1>
+      <p class="subtitle">Configure your AI prompt improvement settings</p>
+    </div>
+
+    <div id="successMessage" class="success-message"></div>
+    <div id="errorMessage" class="error-message"></div>
+
+    <div class="section">
+      <h2>🤖 API Configuration</h2>
+      <div class="form-group">
+        <label class="form-label" for="apiKey">Anthropic API Key</label>
+        <input type="password" id="apiKey" class="form-input" placeholder="sk-ant-api03-...">
+        <div class="form-help">
+          Your API key is stored locally and never shared. 
+          <a href="https://console.anthropic.com/" target="_blank">Get an API key →</a>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="apiEndpoint">API Endpoint</label>
+        <input type="url" id="apiEndpoint" class="form-input" placeholder="https://api.anthropic.com">
+        <div class="form-help">Use custom endpoint for self-hosted models or proxies</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🌐 Site Permissions</h2>
+      <div class="form-group">
+        <div class="checkbox-group">
+          <input type="checkbox" id="enableAllSites" class="checkbox">
+          <label class="checkbox-label" for="enableAllSites">Enable on all websites</label>
+        </div>
+        <div class="form-help">When enabled, the assistant will work on all sites you visit</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="newSite">Add Specific Site</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="newSite" class="form-input" placeholder="example.com" style="flex: 1;">
+          <button id="addSiteBtn" class="btn secondary">Add</button>
+        </div>
+        <div class="form-help">Add specific domains where you want the assistant enabled</div>
+      </div>
+
+      <div class="site-list" id="siteList">
+        <!-- Sites will be populated here -->
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>⚙️ Behavior Settings</h2>
+      <div class="checkbox-group">
+        <input type="checkbox" id="autoLint" class="checkbox">
+        <label class="checkbox-label" for="autoLint">Enable automatic linting</label>
+      </div>
+      <div class="form-help">Automatically analyze prompts as you type</div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="showQualityScore" class="checkbox">
+        <label class="checkbox-label" for="showQualityScore">Show quality score</label>
+      </div>
+      <div class="form-help">Display a quality score (0-100) for your prompts</div>
+
+      <div class="form-group">
+        <label class="form-label" for="defaultModel">Default AI Model</label>
+        <select id="defaultModel" class="form-input">
+          <option value="anthropic">Anthropic Claude</option>
+          <option value="openai">OpenAI GPT</option>
+          <option value="google">Google Gemini</option>
+          <option value="local">Local Model</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🎨 Style Preferences</h2>
+      <div class="form-group">
+        <label class="form-label" for="defaultStyle">Default Rewrite Style</label>
+        <select id="defaultStyle" class="form-input">
+          <option value="concise-analyst">Concise & Analytical</option>
+          <option value="teacher">Educational & Explanatory</option>
+          <option value="json-only">JSON Output Focused</option>
+          <option value="creative">Creative & Engaging</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="resetBtn" class="btn secondary">Reset to Defaults</button>
+      <button id="saveBtn" class="btn primary">Save Settings</button>
+    </div>
+  </div>
+
+</body>
+</html>

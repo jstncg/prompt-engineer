@@ -1,0 +1,38 @@
+{
+  "name": "prompt-engineer-extension",
+  "version": "1.0.0",
+  "description": "AI-powered prompt improvement with live linting and one-click rewrites",
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch --mode development",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:e2e": "playwright test",
+    "lint": "eslint src --ext .ts,.tsx",
+    "type-check": "tsc --noEmit",
+    "mock-server": "tsx src/dev/mockServer.ts"
+  },
+  "dependencies": {
+    "diff-match-patch": "^1.0.5",
+    "preact": "^10.19.3"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2.0.0-beta.21",
+    "@playwright/test": "^1.40.1",
+    "@types/chrome": "^0.0.254",
+    "@types/diff-match-patch": "^1.0.36",
+    "@types/node": "^24.2.1",
+    "@typescript-eslint/eslint-plugin": "^6.16.0",
+    "@typescript-eslint/parser": "^6.16.0",
+    "autoprefixer": "^10.4.16",
+    "eslint": "^8.56.0",
+    "fastify": "^4.25.2",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.4.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.10",
+    "vitest": "^1.1.3"
+  }
+}
